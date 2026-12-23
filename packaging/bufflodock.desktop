@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=BuffloDock
+GenericName=Icon Dock
+GenericName[ko]=아이콘 도크
+Comment=Movable always-on-top icon dock
+Comment[ko]=이동 가능한 아이콘 dock
+Exec=bufflodock
+Icon=bufflodock
+Terminal=false
+Categories=Utility;
+Keywords=dock;launcher;도크;
+StartupWMClass=com.bufflo.bufflodock

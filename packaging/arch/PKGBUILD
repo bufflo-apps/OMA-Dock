@@ -1,0 +1,30 @@
+# 이 폴더의 소스(로컬 체크아웃)로 패키지를 만든다.
+#   cd packaging/arch && makepkg -si
+pkgname=bufflodock
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Movable always-on-top icon dock (Tauri, formerly cdock)'
+arch=('x86_64' 'aarch64')
+url='https://localhost/bufflodock'
+license=('unknown')
+depends=('webkit2gtk-4.1' 'gtk3' 'glib2' 'xdg-utils')
+makedepends=('cargo')
+options=('!lto')
+
+_root="$startdir/../.."
+
+pkgver() {
+  sed -n 's/^version = "\(.*\)"/\1/p' "$_root/src-tauri/Cargo.toml" | head -n1
+}
+
+build() {
+  cd "$_root"
+  cargo build --release --locked --manifest-path src-tauri/Cargo.toml --target-dir "$srcdir/target"
+}
+
+package() {
+  install -Dm755 "$srcdir/target/release/bufflodock" "$pkgdir/usr/bin/bufflodock"
+  ln -s bufflodock "$pkgdir/usr/bin/cdock"
+  install -Dm644 "$_root/packaging/bufflodock.desktop" "$pkgdir/usr/share/applications/bufflodock.desktop"
+  install -Dm644 "$_root/src-tauri/icons/bufflodock.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/bufflodock.svg"
+}

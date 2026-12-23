@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="caramel">
+<head>
+  <meta charset="utf-8">
+  <title>OMA-Dock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="handle" title="Drag to move"><button id="apps-btn" type="button" title="System menu">▦<span id="apps-btn-label"> System menu</span></button><input id="search" placeholder="Search name / file" spellcheck="false" autocomplete="off"><span id="search-count"></span><label id="theme-pick" title="Theme">🎨<select id="theme"><optgroup id="theme-dark" label="Dark"><option value="dark-green">Dark Green</option><option value="navy">Navy</option><option value="dark-gray">Dark Gray</option></optgroup><optgroup id="theme-calm" label="Calm"><option value="caramel">Cafe Caramel</option><option value="light-gray">Light Gray</option><option value="slate">Slate Blue</option></optgroup></select></label><select id="lang" title="Language"><option value="en">English</option><option value="ko">한국어</option></select><button id="menu-btn" type="button" title="Menu">☰</button></div>
+  <div id="grid"></div>
+  <div id="menu" hidden></div>
+  <form id="add" class="panel" hidden autocomplete="off">
+    <label><span data-i18n="addLabel">Command · app name · path</span><input id="add-input" required spellcheck="false" placeholder="Type a name (e.g. dolphin)"></label>
+    <div id="add-hits"></div>
+    <label><span data-i18n="addName">Name (optional)</span><input id="add-name" spellcheck="false"></label>
+    <div><button type="button" id="add-pick" data-i18n="pickProgram">Find program…</button><button type="button" id="add-pick-dir" data-i18n="pickFolder">Folder…</button></div>
+    <div><button type="submit" data-i18n="add">Add</button><button type="button" id="add-cancel" data-i18n="cancel">Cancel</button></div>
+  </form>
+  <form id="size" class="panel" hidden autocomplete="off">
+    <div id="presets"></div>
+    <label><span data-i18n="sizeLabel">Custom size (width*height, 1–60)</span><input id="size-input" required spellcheck="false" placeholder="10*3"></label>
+    <div><button type="submit" data-i18n="apply">Apply</button><button type="button" id="size-cancel" data-i18n="cancel">Cancel</button></div>
+  </form>
+  <form id="icon" class="panel" hidden autocomplete="off">
+    <label><b id="icon-title">Change icon</b><input id="icon-input" spellcheck="false" placeholder="Image file path or icon name"></label>
+    <div><button type="button" id="icon-pick" data-i18n="pickFile">Choose file…</button><button type="button" id="icon-reset" data-i18n="resetIcon">Default</button></div>
+    <div><button type="submit" data-i18n="apply">Apply</button><button type="button" id="icon-cancel" data-i18n="cancel">Cancel</button></div>
+  </form>
+  <form id="apps" class="panel" hidden autocomplete="off">
+    <div id="apps-filters"><select id="apps-group"></select><input id="apps-search" spellcheck="false" placeholder="Search by name"></div>
+    <div id="apps-list"></div>
+    <div id="apps-tools"><button type="button" id="apps-all" data-i18n="all">All</button><button type="button" id="apps-fav" data-i18n="favorites">★ Favorites</button><button type="button" id="apps-none" data-i18n="clear">Clear</button></div>
+    <div><button type="submit" id="apps-submit">Add</button><button type="button" id="apps-cancel" data-i18n="close">Close</button></div>
+  </form>
+  <div id="toast" hidden></div>
+  <div id="version">OMA-Dock v0.3.0</div>
+  <script src="main.js"></script>
+</body>
+</html>
